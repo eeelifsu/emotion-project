@@ -1,0 +1,22 @@
+# Virtual environment
+venv/
+.env
+
+# Datasets
+dataset/
+dataset_balanced/
+fer2013/
+*.zip
+*.mp4
+
+# Keras large model files (TFLite models are kept)
+*.h5
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
