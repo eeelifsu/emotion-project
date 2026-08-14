@@ -1,86 +1,96 @@
-Facial Emotion Detection using Face Mesh and Machine Learning
-Project Overview
-This project involves creating a facial emotion detection system using face mesh points captured via a webcam or video, combined with a machine learning model. The project generates face data (x, y coordinates of facial landmarks) using OpenCV and cvzone, stores it in a CSV file, trains a machine learning model to classify emotions, and uses the trained model to predict emotions from live video feed.
+# Facial Emotion Recognition with Deep Learning
 
-The project consists of three major components:
+## Proje Hakkında
 
-Data Generation: Captures face mesh landmarks and stores them with emotion labels.
-Model Training: Trains a machine learning model (Logistic Regression) on the face mesh data.
-Emotion Prediction: Uses the trained model to classify the emotion in real-time based on face mesh data.
+Bu proje, yüz ifadelerinden insan duygularını otomatik olarak tanımayı amaçlayan bir **Facial Emotion Recognition (FER)** sistemidir.
 
-Table of Contents
-Installation
-Project Structure
-How It Works
-Usage
-Customization
-Dependencies
-License
-Installation
+Çalışmada derin öğrenme tabanlı **Convolutional Neural Network (CNN)** mimarileri kullanılarak yüz ifadelerinin farklı duygu sınıflarına ayrılması hedeflenmiştir.
 
-Clone the Repository
-Open your terminal and run:
-git clone <repository_url>
-cd <repository_directory>
-Install Dependencies
-Make sure you have Python installed. Install the required packages using:
-pip install -r requirements.txt
-Project Structure
+Projenin temel amacı, yüz görüntülerinden duygu özelliklerini otomatik olarak öğrenebilen bir model geliştirmek ve bu modelin farklı veri setleri üzerindeki başarımını değerlendirmektir.
 
-├── data.csv                   # CSV file for storing face mesh data with emotion labels
-├── datagen.py                 # Script to generate and save face data
-├── model.pkl                  # Pre-trained machine learning model (Logistic Regression)
-├── requirements.txt           # List of project dependencies
-├── test.py                    # Script to predict emotions using the trained model
-└── training.py                # Script for training the model on face data
+Çalışma kapsamında özellikle:
 
-How It Works
-1. Data Generation (datagen.py)
-This script uses a webcam or video input to capture face mesh points (468 points per frame) using cvzone.FaceMeshModule.
-It flattens these points and saves them in a CSV file (data.csv) along with the emotion label (e.g., 'happy', 'sad').
+- Veri setlerinin hazırlanması ve ön işlenmesi
+- Yüz görüntülerinin duygu sınıflarına ayrılması
+- CNN tabanlı modellerin eğitilmesi
+- Transfer Learning yaklaşımının incelenmesi
+- Model performanslarının değerlendirilmesi
+- Farklı mimarilerin karşılaştırılması
 
-The key facial landmarks (x, y coordinates) are extracted for each frame.
-The emotion label is inserted manually into the script and saved with the data.
-2. Model Training (training.py)
-This script loads the captured face mesh data from data.csv and trains a Logistic Regression model on the data to classify emotions. It uses a pipeline with standard scaling and logistic regression. The trained model is then saved as model.pkl.
+üzerinde çalışılmıştır.
 
-The dataset is split into features (landmark points) and labels (emotion classes).
-A pipeline is created with StandardScaler and LogisticRegression.
-The trained model is evaluated and saved for later use.
-3. Emotion Prediction (test.py)
-This script uses the trained model (model.pkl) to predict emotions in real-time from the webcam feed. It captures face mesh points in each frame, feeds them into the model, and displays the predicted emotion on the video.
+---
 
-Real-time prediction using the trained machine learning model.
-The live video feed is processed frame by frame to detect face mesh points.
-The predicted emotion is overlaid on the video.
-Usage
-Step 1: Data Generation
-Run the datagen.py script to capture and store face mesh data. The data is stored in data.csv with the class label for each frame.
+## Kullanılan Veri Setleri
 
+Projede yüz ifadelerinden duygu tanıma alanında yaygın olarak kullanılan veri setlerinden yararlanılmıştır.
 
-python datagen.py
-Step 2: Model Training
-Train the model using the captured data by running the training.py script. The trained model will be saved as model.pkl.
+### FER2013
 
+FER2013, gerçek dünya koşullarından elde edilen yüz görüntülerinden oluşan ve Facial Emotion Recognition alanında yaygın olarak kullanılan bir veri setidir.
 
-python training.py
-Step 3: Emotion Prediction
-Run the test.py script to start real-time emotion prediction using your webcam.
-python test.py
+Veri setinde 7 temel duygu sınıfı bulunmaktadır:
 
-Customization
-Adding New Emotions: To train the model on additional emotions, modify the class_name in datagen.py to the desired emotion and capture new data.
-Model Parameters: You can replace the Logistic Regression model with other classifiers (e.g., SVM or Random Forest) by modifying the training.py script.
-Video Input: Change the cap = cv2.VideoCapture(1) in datagen.py and test.py to cap = cv2.VideoCapture('video.mp4') if you want to use a video file instead of live webcam input.
+- Angry
+- Disgust
+- Fear
+- Happy
+- Sad
+- Surprise
+- Neutral
 
-Dependencies
-cvzone: For face mesh detection and easy text overlay.
-OpenCV: For video processing and capturing frames from the webcam.
-NumPy: For handling numerical operations.
-Scikit-learn: For machine learning algorithms and data preprocessing.
-To install the dependencies, simply run:
-pip install -r requirements.txt
+FER2013 görüntüleri 48×48 piksel boyutunda gri tonlamalı yüz görüntülerinden oluşmaktadır.
 
-License
-This project is licensed under the MIT License. You are free to use, modify, and distribute this project.
+### RAF-DB
 
+RAF-DB (Real-world Affective Faces Database), gerçek dünya koşullarında çekilmiş yüz görüntülerinden oluşmaktadır.
+
+Veri seti farklı yüz pozları, aydınlatma koşulları ve gerçek yaşam ortamlarındaki değişkenlikleri içermesi nedeniyle modelin gerçek dünya koşullarındaki başarımını değerlendirmek açısından önemlidir.
+
+---
+
+## Proje Yapısı
+
+Proje aşağıdaki klasör yapısında düzenlenmiştir:
+
+```text
+Facial-Emotion-Recognition/
+│
+├── 01_Datasets/
+│   ├── FER2013/
+│   └── RAF-DB/
+│
+├── 02_Models/
+│   ├── CNN/
+│   ├── ResNet50/
+│   ├── MobileNetV2/
+│   └── EfficientNet/
+│
+├── 03_Notebooks/
+│   ├── data_preprocessing/
+│   ├── model_training/
+│   └── evaluation/
+│
+├── 04_Results/
+│   ├── accuracy/
+│   ├── loss/
+│   ├── confusion_matrix/
+│   └── classification_reports/
+│
+├── 05_Literature/
+│   ├── papers/
+│   ├── literature_review/
+│   └── references/
+│
+├── 06_Paper/
+│   ├── latex/
+│   ├── figures/
+│   └── tables/
+│
+├── 07_Presentation/
+│
+└── 08_Code/
+    ├── preprocessing/
+    ├── training/
+    ├── evaluation/
+    └── inference/
